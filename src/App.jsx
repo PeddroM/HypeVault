@@ -1,16 +1,26 @@
-function App() {
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { MarketplaceProvider } from "./context/MarketplaceContext";
+import { Navbar } from "./components/Navbar";
+import { Footer } from "./components/Footer";
+import { Galeria } from "./pages/Galeria";
 
+function App() {
   return (
-    <>
-      <main className="container py-5 text-center">
-        <h1>HypeVault</h1>
-        <p className="text-muted">
-          Estructura base del proyecto lista para colaborar
-        </p>
-      </main>
-      
-    </>
+    <MarketplaceProvider>
+      <BrowserRouter>
+        <div className="d-flex flex-column min-vh-100">
+          <Navbar />
+          <main className="flex-grow-1">
+            <Routes>
+              <Route path="/" element={<Navigate to="/galeria" replace />} />
+              <Route path="/galeria" element={<Galeria />} />
+            </Routes>
+          </main>
+          <Footer />
+        </div>
+      </BrowserRouter>
+    </MarketplaceProvider>
   );
 }
 
-export default App
+export default App;
