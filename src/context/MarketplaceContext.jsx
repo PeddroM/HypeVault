@@ -5,7 +5,6 @@ const MarketplaceContext = createContext();
 
 export const MarketplaceProvider = ({ children }) => {
   const [posts, setPosts] = useState(mockPosts);
-  const [user, setUser] = useState(null);
   const [favorites, setFavorites] = useState([]);
   const [cart, setCart] = useState([]);
 
@@ -43,8 +42,6 @@ export const MarketplaceProvider = ({ children }) => {
         posts,
         setPosts,
         filteredPosts,
-        user,
-        setUser,
         favorites,
         toggleFavorite,
         cart,

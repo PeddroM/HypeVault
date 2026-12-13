@@ -1,22 +1,15 @@
 import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import {
-  Heart,
-  ShoppingCart,
-  ArrowLeft,
-  Tag,
-  Truck,
-  Package,
-  ShieldCheck,
-} from "lucide-react";
+import { Heart, ShoppingCart, ArrowLeft, Tag, Truck, Package, ShieldCheck } from "lucide-react";
 import { useMarketplace } from "../context/MarketplaceContext";
+import { useAuth } from "../context/AuthContext";
 
 export const ProductDetail = () => {
   const { id } = useParams();
   const navigate = useNavigate();
 
-  const { posts, user, favorites, toggleFavorite, cart, setCart } =
-    useMarketplace();
+  const { posts, favorites, toggleFavorite, cart, setCart } = useMarketplace();
+  const { user, isAuthenticated } = useAuth();
   const [addedFeedback, setAddedFeedback] = useState(false);
 
   const post = posts.find((item) => String(item.id) === String(id));
@@ -25,9 +18,7 @@ export const ProductDetail = () => {
     return (
       <div className="container py-5 text-center">
         <h2>Producto no encontrado</h2>
-        <p className="text-muted">
-          La publicación que buscas no existe o fue eliminada.
-        </p>
+        <p className="text-muted">La publicación que buscas no existe o fue eliminada.</p>
         <button className="btn-brand mt-3" onClick={() => navigate("/galeria")}>
           Volver a la galería
         </button>
@@ -38,24 +29,31 @@ export const ProductDetail = () => {
   const isFavorite = favorites.some((fav) => fav.id === post.id);
   const isOwner = user && String(user.id) === String(post.user_id);
 
-  // Calcula cuánto de este producto ya está en el carrito para respetar el stock
   const itemInCart = cart.find((item) => item.id === post.id);
   const currentQtyInCart = itemInCart ? itemInCart.quantity : 0;
   const availableStock = post.stock - currentQtyInCart;
 
+  const handleToggleFavorite = () => {
+    // if (!isAuthenticated) {
+    //   navigate("/login");
+    //   return;
+    // }
+    toggleFavorite(post);
+  };
+
   const handleAddToCart = () => {
-    if (!user) {
-      navigate("/login");
-      return;
-    }
+    // if (!isAuthenticated) {
+    //   navigate("/login");
+    //   return;
+    // }
 
     if (availableStock <= 0) return;
 
     if (itemInCart) {
       setCart(
         cart.map((item) =>
-          item.id === post.id ? { ...item, quantity: item.quantity + 1 } : item,
-        ),
+          item.id === post.id ? { ...item, quantity: item.quantity + 1 } : item
+        )
       );
     } else {
       setCart([...cart, { ...post, quantity: 1 }]);
@@ -108,10 +106,7 @@ export const ProductDetail = () => {
               <div className="d-flex flex-wrap gap-2">
                 <span
                   className="badge px-3 py-2"
-                  style={{
-                    backgroundColor: "var(--bg-secondary)",
-                    color: "var(--accent-primary)",
-                  }}
+                  style={{ backgroundColor: "var(--bg-secondary)", color: "var(--accent-primary)" }}
                 >
                   <Tag size={14} className="me-1" />
                   {post.categoria}
@@ -125,7 +120,7 @@ export const ProductDetail = () => {
               </div>
 
               <button
-                onClick={() => toggleFavorite(post)}
+                onClick={handleToggleFavorite}
                 className="btn border d-flex align-items-center justify-content-center"
                 style={{
                   borderRadius: "50%",
@@ -134,9 +129,7 @@ export const ProductDetail = () => {
                   borderColor: "var(--border-color)",
                   backgroundColor: isFavorite ? "#fee2e2" : "transparent",
                 }}
-                title={
-                  isFavorite ? "Quitar de favoritos" : "Guardar en favoritos"
-                }
+                title={isFavorite ? "Quitar de favoritos" : "Guardar en favoritos"}
               >
                 <Heart
                   size={20}
@@ -147,23 +140,15 @@ export const ProductDetail = () => {
             </div>
 
             <h1 className="fw-bold mb-2">{post.titulo}</h1>
-            <h3
-              className="fw-bold mb-4"
-              style={{ color: "var(--accent-primary)" }}
-            >
+            <h3 className="fw-bold mb-4" style={{ color: "var(--accent-primary)" }}>
               ${post.precio.toLocaleString("es-CL")}
             </h3>
 
-            <p style={{ color: "var(--text-muted)", lineHeight: "1.6" }}>
-              {post.descripcion}
-            </p>
+            <p style={{ color: "var(--text-muted)", lineHeight: "1.6" }}>{post.descripcion}</p>
 
             <hr style={{ borderColor: "var(--border-color)" }} />
 
-            <div
-              className="d-flex flex-column gap-2 small"
-              style={{ color: "var(--text-muted)" }}
-            >
+            <div className="d-flex flex-column gap-2 small" style={{ color: "var(--text-muted)" }}>
               <div className="d-flex align-items-center gap-2">
                 <Package size={16} />
                 <span>
@@ -180,8 +165,7 @@ export const ProductDetail = () => {
           <div className="mt-4 pt-3">
             {isOwner ? (
               <div className="alert alert-secondary mb-0 text-center">
-                Esta publicación te pertenece. Puedes administrarla en{" "}
-                <strong>Mis publicaciones</strong>.
+                Esta publicación te pertenece. Puedes administrarla en <strong>Mis publicaciones</strong>.
               </div>
             ) : (
               <button
@@ -193,8 +177,8 @@ export const ProductDetail = () => {
                 {availableStock <= 0
                   ? "Sin stock disponible"
                   : addedFeedback
-                    ? "¡Agregado al carrito!"
-                    : "Agregar al carrito"}
+                  ? "¡Agregado al carrito!"
+                  : "Agregar al carrito"}
               </button>
             )}
           </div>

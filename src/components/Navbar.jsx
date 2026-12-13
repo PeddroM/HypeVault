@@ -1,9 +1,12 @@
 import { Link, useNavigate } from "react-router-dom";
 import { Search, ShoppingCart } from "lucide-react";
 import { useMarketplace } from "../context/MarketplaceContext";
+import { useAuth } from "../context/AuthContext";
+import sneakerLogo from "../assets/img/sneaker-logo.png";
 
 export const Navbar = () => {
-  const { user, setUser, searchTerm, setSearchTerm, cart } = useMarketplace();
+  const { searchTerm, setSearchTerm, cart } = useMarketplace();
+  const { user, logout } = useAuth();
   const navigate = useNavigate();
 
   const handleSearch = (e) => {
@@ -13,12 +16,22 @@ export const Navbar = () => {
 
   return (
     <nav className="navbar navbar-expand-lg bg-white border-bottom py-3">
-      <div className="container">
-        <Link className="navbar-brand fw-bold" to="/">
-          HypeVault
+      <div className="container-fluid px-4">
+        <Link
+          className="navbar-brand fw-bold d-flex align-items-center gap-2 me-3"
+          to="/"
+        >
+          <img
+            src={sneakerLogo}
+            alt="HypeVault"
+            height="40"
+            className="d-inline-block"
+            style={{ objectFit: "contain" }}
+          />
+          <span>HypeVault</span>
         </Link>
 
-        <form className="d-flex flex-grow-1 mx-4" onSubmit={handleSearch}>
+        <form className="d-flex flex-grow-1 me-3" onSubmit={handleSearch}>
           <div className="input-group">
             <input
               type="text"
@@ -50,7 +63,7 @@ export const Navbar = () => {
               </Link>
               <button
                 onClick={() => {
-                  setUser(null);
+                  logout();
                   navigate("/");
                 }}
                 className="btn btn-link text-decoration-none text-dark p-0"
@@ -63,7 +76,9 @@ export const Navbar = () => {
           <Link to="/carrito" className="text-dark position-relative">
             <ShoppingCart size={22} />
             {cart.length > 0 && (
-              <span className="badge bg-dark rounded-pill ms-1">{cart.length}</span>
+              <span className="badge bg-dark rounded-pill ms-1">
+                {cart.length}
+              </span>
             )}
           </Link>
         </div>

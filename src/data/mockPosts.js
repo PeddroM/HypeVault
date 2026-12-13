@@ -3,13 +3,15 @@ export const mockPosts = [
     id: 1,
     user_id: 1,
     titulo: "Air Jordan 1 Retro High OG",
-    descripcion: "Zapatillas de colección en perfecto estado con caja original.",
+    descripcion:
+      "Zapatillas de colección en perfecto estado con caja original.",
     categoria: "Zapatillas",
     precio: 280000,
     estado: "Nuevo",
     stock: 3,
     envio_gratis: true,
-    img_url: "https://placeholder.com"
+    img_url:
+      "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSl_2bKqPIic8A0aqcbrkiaiutgDwYY7J6l2Px_FD_IV825wEXC-UzNB6GhrdLvjAkfFct-sAdgTO4Wt04HrjwfU0DIVMPC53ZVFkdNkAEFuyZl_CRDmryJbA",
   },
   {
     id: 2,
@@ -21,7 +23,8 @@ export const mockPosts = [
     estado: "Usado",
     stock: 1,
     envio_gratis: false,
-    img_url: "https://placeholder.com"
+    img_url:
+      "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQZlgyKqDi4j8hA5SqQqbDkZp7qn_WphfXQiY5lcCf6OVB9jw6cmRT4w3hFiCZjhgHZyOGWj2stWNMpA_fRl11p8LGWhtOeunADFyU4yaUHoD0OSMkvivi6iA",
   },
   {
     id: 3,
@@ -33,7 +36,8 @@ export const mockPosts = [
     estado: "Nuevo",
     stock: 5,
     envio_gratis: true,
-    img_url: "https://placeholder.com"
+    img_url:
+      "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcS6Ht85UwdHnPwf4dQPN7-Dutbllwa_VqPBsZJs3Dw80M5xChmfAskD01hF8wHHZL_lhLcDWWeLv-4_XyqGlTDZPy0A6_E82DUrxoiUooSlzGAcwEjejIHaY2s",
   },
   {
     id: 4,
@@ -45,7 +49,8 @@ export const mockPosts = [
     estado: "Usado",
     stock: 1,
     envio_gratis: true,
-    img_url: "https://placeholder.com"
+    img_url:
+      "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQNFFXtM4Twlggyd5F428EAjWJXUtzBChG7Ra_E-JA92jJFrrCalg8NZ2SAanRRfS-s1w3JGubqLuqrMSCXGWu02PpKABgFAlMWD5mX512w4AuNrmMsST1rVrg",
   },
   {
     id: 5,
@@ -57,6 +62,7 @@ export const mockPosts = [
     estado: "Usado",
     stock: 1,
     envio_gratis: false,
-    img_url: "https://placeholder.com"
-  }
+    img_url:
+      "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRoElSxBs9ORgFIju3RQoifJwiwlRVf_0oDoi8ulSAepy19dsQxRWntFFDdNpCZxBThLMJEXR425inI8beLNdHnj3Po-iU77KZUdap8C53tgKAEvg-0SAHk",
+  },
 ];

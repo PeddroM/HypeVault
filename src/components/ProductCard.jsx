@@ -20,3 +20,5 @@ export const ProductCard = ({ post }) => {
     </div>
   );
 };
+
+

@@ -1,13 +1,15 @@
 import { Link } from "react-router-dom";
 import { Plus, Trash2, Eye, PackageOpen } from "lucide-react";
 import { useMarketplace } from "../context/MarketplaceContext";
+import { useAuth } from "../context/AuthContext";
 
 export const MyPosts = () => {
-  const { posts, setPosts, user } = useMarketplace();
+  const { posts, setPosts } = useMarketplace();
+  const { user } = useAuth();
 
-  // Filtra las publicaciones del usuario activo (fallback a user_id 1 si aún no hay login conectado)
-  const activeUserId = user?.id || 1;
-  const myPosts = posts.filter((post) => String(post.user_id) === String(activeUserId));
+  const myPosts = user
+    ? posts.filter((post) => String(post.user_id) === String(user.id))
+    : [];
 
   const handleDelete = (id) => {
     setPosts(posts.filter((post) => post.id !== id));
