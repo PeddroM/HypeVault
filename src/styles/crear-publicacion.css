@@ -1,0 +1,98 @@
+.crear-pub-section {
+  background-color: #f6f2eb;
+  min-height: 100%;
+}
+
+.crear-pub-title {
+  color: #2b211b;
+  font-weight: 700;
+}
+
+.crear-pub-frame {
+  background-color: #fcfaf7;
+  border: 2px solid #2b211b;
+  border-radius: 22px;
+}
+
+.crear-pub-dropzone {
+  min-height: 300px;
+  background-color: #f6f2eb;
+  border: 2px solid #2b211b;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.crear-pub-dropzone:hover {
+  background-color: #efe8dd;
+}
+
+.crear-pub-plus-circle {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  border: 2.5px solid #2b211b;
+  color: #2b211b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.crear-pub-preview-img {
+  max-height: 220px;
+  max-width: 100%;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1.5px solid #3b2f27;
+}
+
+.crear-pub-dropzone-text {
+  color: #2b211b;
+  font-weight: 600;
+}
+
+.crear-pub-input {
+  background-color: #f6f2eb;
+  border: 1.5px solid #2b211b;
+  border-radius: 10px;
+  padding: 0.7rem 1rem;
+  color: #2b211b;
+}
+
+.crear-pub-input::placeholder {
+  color: #6b5d53;
+}
+
+.crear-pub-input:focus {
+  background-color: #ffffff;
+  border-color: #4a3525;
+  color: #2b211b;
+  box-shadow: 0 0 0 0.15rem rgba(74, 53, 37, 0.18);
+}
+
+.crear-pub-url-input {
+  max-width: 340px;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.875rem;
+}
+
+.crear-pub-textarea {
+  border-radius: 18px;
+  resize: vertical;
+}
+
+.crear-pub-submit-btn {
+  background-color: #4a3525;
+  color: #faf7f2;
+  border: 1.5px solid #4a3525;
+  border-radius: 10px;
+  padding: 0.65rem 2.5rem;
+  min-width: 240px;
+  font-weight: 600;
+}
+
+.crear-pub-submit-btn:hover {
+  background-color: #36261a;
+  border-color: #36261a;
+  color: #faf7f2;
+}
