@@ -1,16 +1,24 @@
-# React + Vite
+# 👟 HypeVault
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**HypeVault** es una plataforma digital tipo marketplace creada para conectar a amantes de las zapatillas, la moda urbana y las piezas de colección. Pensada como una vitrina moderna, ágil y segura, permite descubrir lanzamientos, explorar catálogos curados, guardar favoritos y gestionar compras o publicaciones desde un solo lugar.
 
-Currently, two official plugins are available:
+> 🚧 **Estado del proyecto:** En desarrollo activo. Actualmente estamos construyendo y perfeccionando la experiencia completa de la plataforma e integrando progresivamente nuevas funcionalidades y servicios.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## ✨ Qué ofrece HypeVault
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+* **Catálogo dinámico y exploración:** búsqueda rápida y filtros intuitivos por categoría, estado y precio para encontrar piezas específicas sin fricción.
+* **Experiencia personalizada:** registro de usuarios, gestión de perfil, lista de favoritos y seguimiento de actividad dentro de la plataforma.
+* **Publicación y gestión de artículos:** espacio dedicado para que los miembros puedan listar sus propios productos y administrar sus publicaciones.
+* **Flujo de compra integrado:** vista detallada de cada artículo y carrito de compras diseñado para una navegación clara y directa.
+* **Diseño responsivo:** interfaz adaptada tanto a escritorio como a dispositivos móviles, cuidando la estética urbana y la facilidad de uso.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🛠️ Stack Tecnológico
+
+El ecosistema del proyecto está construido sobre tecnologías modernas del desarrollo web Full Stack:
+
+* **Interfaz de usuario:** React, Vite, React Router, Bootstrap 5 y CSS3.
+* **Arquitectura y datos *(en evolución)*:** gestión de estado modular en cliente, con integración planificada hacia API REST, autenticación segura y base de datos relacional para persistencia completa.
