@@ -1,0 +1,49 @@
+CREATE TABLE users(
+  id SERIAL PRIMARY KEY,
+  nombre VARCHAR(100) NOT NULL,
+  apellido VARCHAR(100) NOT NULL,
+  fecha_nacimiento DATE,
+  genero VARCHAR(50),
+  email VARCHAR(150) UNIQUE NOT NULL,
+  password VARCHAR(255) NOT NULL,
+  telefono VARCHAR(50),
+  direccion TEXT,
+  foto_perfil TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE posts(
+  id SERIAL PRIMARY KEY,
+  user_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  titulo VARCHAR(200) NOT NULL,
+  categoria VARCHAR(100) NOT NULL,
+  precio INT NOT NULL,
+  estado VARCHAR(50) NOT NULL,
+  descripcion TEXT NOT NULL,
+  img_url TEXT NOT NULL,
+  stock INT DEFAULT 1,
+  envio_gratis BOOLEAN DEFAULT FALSE,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE favorites(
+  id SERIAL PRIMARY KEY,
+  user_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  post_id INT NOT NULL REFERENCES posts(id) ON DELETE CASCADE,
+  UNIQUE (user_id, post_id)
+);
+
+CREATE TABLE orders(
+  id SERIAL PRIMARY KEY,
+  buyer_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  total INT NOT NULL,
+  fecha_compra TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE orders_items(
+  id SERIAL PRIMARY KEY,
+  order_id INT NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
+  post_id INT NOT NULL REFERENCES posts(id) ON DELETE CASCADE,
+  cantidad INT NOT NULL,
+  precio_unitario INT NOT NULL
+);
